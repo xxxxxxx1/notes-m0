@@ -1,0 +1,28 @@
+{
+  "name": "notes-m0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "仿苹果备忘录 M0 骨架：uni-app (Vue3) + Tiptap 编辑器",
+  "scripts": {
+    "dev:h5": "uni",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5040220261229001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5040220261229001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5040220261229001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5040220261229001",
+    "@tiptap/extension-task-item": "2.27.3",
+    "@tiptap/extension-task-list": "2.27.3",
+    "@tiptap/pm": "2.27.3",
+    "@tiptap/starter-kit": "2.27.3",
+    "@tiptap/vue-3": "2.27.3",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5040220261229001",
+    "vite": "5.2.8"
+  }
+}

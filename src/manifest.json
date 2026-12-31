@@ -1,0 +1,23 @@
+{
+  "name": "备忘录M0",
+  "appid": "",
+  "description": "仿苹果备忘录 M0 骨架",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "备忘录 M0",
+    "router": {
+      "mode": "hash"
+    }
+  }
+}
