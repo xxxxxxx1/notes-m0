@@ -22,7 +22,7 @@ const nodes = computed(() => docToNodes(props.doc))
 <style>
 .preview {
   padding: 24rpx 32rpx 200rpx;
-  background-color: #eaf2ff;
+  background-color: #ffffff;
   min-height: 100vh;
 }
 </style>

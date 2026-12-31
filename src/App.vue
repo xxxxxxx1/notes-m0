@@ -9,7 +9,7 @@ onLaunch(() => {
 
 <style>
 page {
-  background-color: #eaf2ff;
+  background-color: #ffffff;
   color: #171717;
   font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 28rpx;

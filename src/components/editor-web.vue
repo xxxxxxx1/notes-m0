@@ -97,7 +97,7 @@ function redo() {
 <style>
 .web-editor {
   min-height: 100vh;
-  background-color: #eaf2ff;
+  background-color: #ffffff;
 }
 
 .toolbar {
@@ -105,8 +105,8 @@ function redo() {
   flex-wrap: wrap;
   gap: 12rpx;
   padding: 16rpx 24rpx;
-  background-color: #dcebff;
-  border-bottom: 1rpx solid #c7dcf7;
+  background-color: #f7f7f8;
+  border-bottom: 1rpx solid #e5e5ea;
   position: sticky;
   top: 0;
   z-index: 10;

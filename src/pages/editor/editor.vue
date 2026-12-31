@@ -134,7 +134,7 @@ function togglePreview() {
 <style>
 .page {
   min-height: 100vh;
-  background-color: #eaf2ff;
+  background-color: #ffffff;
 }
 
 .bar {
@@ -142,8 +142,8 @@ function togglePreview() {
   align-items: center;
   justify-content: space-between;
   padding: 16rpx 32rpx;
-  background-color: #dcebff;
-  border-bottom: 1rpx solid #c7dcf7;
+  background-color: #f7f7f8;
+  border-bottom: 1rpx solid #e5e5ea;
 }
 
 .status {

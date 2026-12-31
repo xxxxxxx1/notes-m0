@@ -52,7 +52,7 @@ function create() {
 .page {
   min-height: 100vh;
   padding: 24rpx 32rpx 200rpx;
-  background-color: #eaf2ff;
+  background-color: #ffffff;
 }
 
 .search {
@@ -85,6 +85,7 @@ function create() {
   padding: 24rpx;
   margin-bottom: 16rpx;
   background-color: #ffffff;
+  border: 1rpx solid #ececf0;
   border-radius: 20rpx;
 }
 
