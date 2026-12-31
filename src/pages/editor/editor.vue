@@ -13,7 +13,14 @@
       <!-- #endif -->
 
       <!-- #ifndef H5 -->
-      <editor-mp v-if="ready" :blocks="blocks" @change="onMpChange" />
+      <editor-mp
+        v-if="ready"
+        :blocks="blocks"
+        @input="onMpInput"
+        @toggle="onMpToggle"
+        @add="onMpAdd"
+        @remove="onMpRemove"
+      />
       <!-- #endif -->
     </view>
   </view>
@@ -74,6 +81,10 @@ function flush() {
     timer = null
   }
   if (!noteId.value) return
+  // #ifndef H5
+  // 小程序端：块数组才是真源，文档只在落盘时重建一次，避免每次按键 O(n) 重算
+  doc.value = blocksToDoc(blocks.value)
+  // #endif
   const saved = updateNoteContent(noteId.value, doc.value)
   if (saved) status.value = `已保存 ${formatTime(saved.updatedAt)}`
 }
@@ -83,9 +94,34 @@ function onWebChange(nextDoc) {
   scheduleSave()
 }
 
-function onMpChange(nextBlocks) {
-  blocks.value = nextBlocks
-  doc.value = blocksToDoc(nextBlocks)
+/* 小程序端：所有写操作都落到 blocks 上，且原地修改、不换数组引用，
+   这样 v-for 只更新受影响的那一项，不会整列表重渲染 */
+function onMpInput({ index, text }) {
+  const block = blocks.value[index]
+  if (!block || block.text === text) return
+  block.text = text
+  scheduleSave()
+}
+
+function onMpToggle({ index }) {
+  const block = blocks.value[index]
+  if (!block) return
+  block.checked = !block.checked
+  scheduleSave()
+}
+
+function onMpAdd({ blockType }) {
+  blocks.value.push({ type: blockType, level: 1, text: '', checked: false })
+  scheduleSave()
+}
+
+function onMpRemove({ index }) {
+  if (blocks.value.length === 1) {
+    blocks.value[0].text = ''
+    blocks.value[0].checked = false
+  } else {
+    blocks.value.splice(index, 1)
+  }
   scheduleSave()
 }
 

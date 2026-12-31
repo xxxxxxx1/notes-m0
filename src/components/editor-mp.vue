@@ -31,16 +31,16 @@
 /**
  * 小程序端编辑器（M0）：按块编辑，块结构与 Web 端 Tiptap 文档一一对应。
  * 之所以不用 rich-text 直接编辑：rich-text 不支持事件与光标，待办勾选必须由原生块承载。
+ *
+ * 事件契约只传最小指令（索引 + 变更值），不再回传整个 blocks 数组：
+ * 全量回传会让父组件换数组引用，触发 v-for 全量重渲染，块多时每次按键都掉帧。
+ * 块数组的唯一写入方是父组件，子组件不修改 props。
  */
-const props = defineProps({
+defineProps({
   blocks: { type: Array, required: true }
 })
 
-const emit = defineEmits(['change'])
-
-function emitChange() {
-  emit('change', props.blocks.map((block) => ({ ...block })))
-}
+const emit = defineEmits(['input', 'toggle', 'add', 'remove'])
 
 function placeholderOf(block) {
   if (block.type === 'heading') return '标题'
@@ -49,30 +49,19 @@ function placeholderOf(block) {
 }
 
 function onInput(index, event) {
-  const value = event.detail ? event.detail.value : ''
-  props.blocks[index].text = value
-  emitChange()
+  emit('input', { index, text: event.detail ? event.detail.value : '' })
 }
 
 function toggleTask(index) {
-  props.blocks[index].checked = !props.blocks[index].checked
-  emitChange()
+  emit('toggle', { index })
 }
 
-function addBlock(type) {
-  props.blocks.push({ type, level: 1, text: '', checked: false })
-  emitChange()
+function addBlock(blockType) {
+  emit('add', { blockType })
 }
 
 function removeBlock(index) {
-  if (props.blocks.length === 1) {
-    props.blocks[0].text = ''
-    props.blocks[0].checked = false
-    emitChange()
-    return
-  }
-  props.blocks.splice(index, 1)
-  emitChange()
+  emit('remove', { index })
 }
 </script>
 
